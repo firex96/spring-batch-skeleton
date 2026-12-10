@@ -193,6 +193,8 @@ Repository          순수 데이터 접근만
 | `src/test/unit` | `test` | 없음 — Spring Context 를 띄우지 않는다 | Kotest · MockK · FixtureMonkey |
 | `src/test/integration` | `integrationTest` | **Docker** — Testcontainers MySQL(batch·main·sub)·LocalStack | `@SpringBootTest` |
 
+Spring 빈을 생성자 파라미터로 받는 스펙은 `SpringExtension` 이 주입한다 — Kotest 프로젝트 설정의 Spring 확장은 `SpringExtension` 하나다.
+
 ```bash
 ./gradlew test                                    # 유닛만 — 가장 빠르다
 ./gradlew integrationTest                         # Docker 필요
