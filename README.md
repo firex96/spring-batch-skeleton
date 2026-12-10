@@ -193,7 +193,7 @@ Repository          순수 데이터 접근만
 | `src/test/unit` | `test` | 없음 — Spring Context 를 띄우지 않는다 | Kotest · MockK · FixtureMonkey |
 | `src/test/integration` | `integrationTest` | **Docker** — Testcontainers MySQL(batch·main·sub)·LocalStack | `@SpringBootTest` |
 
-Spring 빈을 생성자 파라미터로 받는 스펙은 `SpringExtension` 이 주입한다 — Kotest 프로젝트 설정의 Spring 확장은 `SpringExtension` 하나다.
+통합 스펙의 테스트 트랜잭션·`@MockkBean` 초기화는 최상위 컨테이너(`Given`·`Context`) 단위다(이 레포는 `InstancePerLeaf` 라 말단마다 다시 걸린다) — 규칙은 [`.claude/rules/conventions.md`](.claude/rules/conventions.md) 「데이터베이스」 3. Spring 빈을 생성자 파라미터로 받는 스펙은 `SpringExtension` 이 주입한다 — Kotest 프로젝트 설정의 Spring 확장은 `SpringExtension` 하나다.
 
 ```bash
 ./gradlew test                                    # 유닛만 — 가장 빠르다

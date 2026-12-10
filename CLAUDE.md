@@ -84,6 +84,7 @@ SPRING_PROFILES_ACTIVE=aws AWS_SECRET_ID=… ./gradlew bootRun
    - 실제 DB 연동 테스트, Job 실행 테스트
    - MySQL 컨테이너 3개 자동 구동 (`skeleton_batch` · `skeleton_main` · `skeleton_sub` — 스키마마다 하나), AWS 프로필은 LocalStack
    - 예: `SampleJobIntegrationTest`, `SampleJpaEntityServiceIntegrationTest`
+   - 통합 스펙의 테스트 트랜잭션·`@MockkBean` 초기화는 최상위 컨테이너(`Given`·`Context`) 단위다(이 레포는 `InstancePerLeaf` 라 말단마다 다시 걸린다) — 규칙은 [`.claude/rules/conventions.md`](.claude/rules/conventions.md) 「데이터베이스」 3
    - Spring 빈을 생성자 파라미터로 받는 스펙은 `SpringExtension` 이 주입한다 — Kotest 프로젝트 설정의 Spring 확장은 `SpringExtension` 하나다
 
 **테스트 설정 파일:**
