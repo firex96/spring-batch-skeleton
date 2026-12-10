@@ -73,14 +73,14 @@ class SampleBizServiceUnitTest :
 
             every { sampleJdbcEntityService.getAllPendingId() } returns ids
 
-            When("findPendingSampleIds를 호출하면") {
-                val result = bizService.findPendingSampleIds()
+            When("findAllPendingSampleId를 호출하면") {
+                val result = bizService.findAllPendingSampleId()
 
                 Then("ID 목록이 반환된다") {
                     result shouldBe ids
                 }
 
-                Then("JdbcEntityService.getPendingSampleIds가 호출된다") {
+                Then("JdbcEntityService.getAllPendingId가 호출된다") {
                     verify(exactly = 1) { sampleJdbcEntityService.getAllPendingId() }
                 }
             }

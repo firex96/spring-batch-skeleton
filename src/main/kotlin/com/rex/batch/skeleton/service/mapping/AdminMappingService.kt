@@ -26,32 +26,32 @@ class AdminMappingService(
 ) {
     fun getDashboardSummary(): DashboardSummaryModel = mapper.toModel(jobAdminBizService.getDashboardSummary())
 
-    fun getDailyStats(days: Int = 7): List<DailyStatsModel> = mapper.toDailyStatsModelList(jobAdminBizService.getDailyStats(days))
+    fun getAllDailyStat(days: Int = 7): List<DailyStatsModel> = mapper.toDailyStatsModelList(jobAdminBizService.getAllDailyStat(days))
 
-    fun getJobExecutions(
+    fun getAllJobExecution(
         page: Int = 0,
         size: Int = 20,
         jobName: String? = null,
         status: String? = null,
-    ): List<JobExecutionModel> = mapper.toJobExecutionModelList(jobAdminBizService.getJobExecutions(page, size, jobName, status))
+    ): List<JobExecutionModel> = mapper.toJobExecutionModelList(jobAdminBizService.getAllJobExecution(page, size, jobName, status))
 
     fun getJobExecution(jobExecutionId: Long): JobExecutionModel = mapper.toJobExecutionModel(jobAdminBizService.getJobExecution(jobExecutionId))
 
-    fun getErrorLogs(
+    fun getAllErrorLog(
         page: Int = 0,
         size: Int = 20,
         jobName: String? = null,
-    ): List<JobErrorLogModel> = mapper.toJobErrorLogModelList(jobAdminBizService.getErrorLogs(page, size, jobName))
+    ): List<JobErrorLogModel> = mapper.toJobErrorLogModelList(jobAdminBizService.getAllErrorLog(page, size, jobName))
 
-    fun getScheduleConfigs(): List<JobScheduleConfigModel> = mapper.toJobScheduleConfigModelList(jobAdminBizService.getScheduleConfigs())
+    fun getAllScheduleConfig(): List<JobScheduleConfigModel> = mapper.toJobScheduleConfigModelList(jobAdminBizService.getAllScheduleConfig())
 
-    fun getWebhookTriggerHistory(
+    fun getAllWebhookTriggerHistory(
         page: Int = 0,
         size: Int = 20,
         jobName: String? = null,
-    ): List<WebhookTriggerHistoryModel> = mapper.toWebhookTriggerHistoryModelList(jobAdminBizService.getWebhookTriggerHistory(page, size, jobName))
+    ): List<WebhookTriggerHistoryModel> = mapper.toWebhookTriggerHistoryModelList(jobAdminBizService.getAllWebhookTriggerHistory(page, size, jobName))
 
-    fun getAvailableJobs(): List<String> = jobLauncherBizService.getAvailableJobs()
+    fun getAllAvailableJob(): List<String> = jobLauncherBizService.getAllAvailableJob()
 
     /** 기동 결과를 트리거 응답 Model 로 — `JobMappingService.triggerJob` 과 같은 조립(컨트롤러에서 이관). */
     fun triggerJob(

@@ -40,23 +40,23 @@ class AdminApiController(
     }
 
     @GetMapping("/dashboard/daily-stats")
-    fun getDailyStats(
+    fun getAllDailyStat(
         @RequestParam(defaultValue = "7") days: Int,
     ): ResponseEntity<List<DailyStatsModel>> {
         log.debug("Daily stats requested - days={}", days)
-        val stats = adminMappingService.getDailyStats(days.coerceIn(1, 30))
+        val stats = adminMappingService.getAllDailyStat(days.coerceIn(1, 30))
         return ResponseEntity.ok(stats)
     }
 
     @GetMapping("/executions")
-    fun getJobExecutions(
+    fun getAllJobExecution(
         @RequestParam(defaultValue = "0") page: Int,
         @RequestParam(defaultValue = "20") size: Int,
         @RequestParam(required = false) jobName: String?,
         @RequestParam(required = false) status: String?,
     ): ResponseEntity<List<JobExecutionModel>> {
         log.debug("Job executions requested - page={}, size={}, jobName={}, status={}", page, size, jobName, status)
-        val executions = adminMappingService.getJobExecutions(page, size.coerceIn(1, 100), jobName, status)
+        val executions = adminMappingService.getAllJobExecution(page, size.coerceIn(1, 100), jobName, status)
         return ResponseEntity.ok(executions)
     }
 
@@ -69,38 +69,38 @@ class AdminApiController(
     }
 
     @GetMapping("/errors")
-    fun getErrorLogs(
+    fun getAllErrorLog(
         @RequestParam(defaultValue = "0") page: Int,
         @RequestParam(defaultValue = "20") size: Int,
         @RequestParam(required = false) jobName: String?,
     ): ResponseEntity<List<JobErrorLogModel>> {
         log.debug("Error logs requested - page={}, size={}, jobName={}", page, size, jobName)
-        val logs = adminMappingService.getErrorLogs(page, size.coerceIn(1, 100), jobName)
+        val logs = adminMappingService.getAllErrorLog(page, size.coerceIn(1, 100), jobName)
         return ResponseEntity.ok(logs)
     }
 
     @GetMapping("/schedules")
-    fun getScheduleConfigs(): ResponseEntity<List<JobScheduleConfigModel>> {
+    fun getAllScheduleConfig(): ResponseEntity<List<JobScheduleConfigModel>> {
         log.debug("Schedule configs requested")
-        val configs = adminMappingService.getScheduleConfigs()
+        val configs = adminMappingService.getAllScheduleConfig()
         return ResponseEntity.ok(configs)
     }
 
     @GetMapping("/webhooks")
-    fun getWebhookTriggerHistory(
+    fun getAllWebhookTriggerHistory(
         @RequestParam(defaultValue = "0") page: Int,
         @RequestParam(defaultValue = "20") size: Int,
         @RequestParam(required = false) jobName: String?,
     ): ResponseEntity<List<WebhookTriggerHistoryModel>> {
         log.debug("Webhook history requested - page={}, size={}, jobName={}", page, size, jobName)
-        val history = adminMappingService.getWebhookTriggerHistory(page, size.coerceIn(1, 100), jobName)
+        val history = adminMappingService.getAllWebhookTriggerHistory(page, size.coerceIn(1, 100), jobName)
         return ResponseEntity.ok(history)
     }
 
     @GetMapping("/jobs")
-    fun getAvailableJobs(): ResponseEntity<List<String>> {
+    fun getAllAvailableJob(): ResponseEntity<List<String>> {
         log.debug("Available jobs requested")
-        val jobs = adminMappingService.getAvailableJobs()
+        val jobs = adminMappingService.getAllAvailableJob()
         return ResponseEntity.ok(jobs)
     }
 

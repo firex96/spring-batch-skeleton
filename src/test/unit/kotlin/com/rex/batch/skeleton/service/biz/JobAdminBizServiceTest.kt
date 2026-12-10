@@ -82,9 +82,9 @@ class JobAdminBizServiceTest : BehaviorSpec({
             )
 
         Then("JA-2 status=COMPLETED 필터 3, 최신순 정렬, page=1·size=2 → 1개(가장 오래된 것)") {
-            val all = service.getJobExecutions(page = 0, size = 20, jobName = "sampleJob", status = "COMPLETED")
+            val all = service.getAllJobExecution(page = 0, size = 20, jobName = "sampleJob", status = "COMPLETED")
             all.map { it.jobExecutionId } shouldBe listOf(4L, 2L, 1L)
-            val paged = service.getJobExecutions(page = 1, size = 2, jobName = "sampleJob", status = "COMPLETED")
+            val paged = service.getAllJobExecution(page = 1, size = 2, jobName = "sampleJob", status = "COMPLETED")
             paged.map { it.jobExecutionId } shouldBe listOf(1L)
             all.first().stepExecutions shouldBe emptyList()
         }

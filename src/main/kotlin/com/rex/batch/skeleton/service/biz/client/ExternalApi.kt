@@ -27,7 +27,7 @@ interface ExternalApi {
      * 샘플 데이터 목록 조회
      */
     @GetExchange("/samples")
-    fun getSamples(): List<SampleModel>
+    fun getAllSample(): List<SampleModel>
 
     /**
      * 샘플 데이터 생성

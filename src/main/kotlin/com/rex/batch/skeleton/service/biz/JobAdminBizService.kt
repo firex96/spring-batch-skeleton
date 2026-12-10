@@ -85,7 +85,7 @@ class JobAdminBizService(
     /**
      * 일별 통계 조회 (최근 N일)
      */
-    fun getDailyStats(days: Int = 7): List<DailyStatsDto> {
+    fun getAllDailyStat(days: Int = 7): List<DailyStatsDto> {
         val endDate = LocalDate.now()
         val startDate = endDate.minusDays(days.toLong() - 1)
 
@@ -116,7 +116,7 @@ class JobAdminBizService(
     /**
      * Job 실행 목록 조회 (페이지네이션)
      */
-    fun getJobExecutions(
+    fun getAllJobExecution(
         page: Int = 0,
         size: Int = 20,
         jobName: String? = null,
@@ -153,7 +153,7 @@ class JobAdminBizService(
     /**
      * 에러 로그 목록 조회
      */
-    fun getErrorLogs(
+    fun getAllErrorLog(
         page: Int = 0,
         size: Int = 20,
         jobName: String? = null,
@@ -177,12 +177,12 @@ class JobAdminBizService(
     /**
      * 스케줄 설정 목록 조회
      */
-    fun getScheduleConfigs(): List<JobScheduleConfigDto> = jobScheduleConfigJpaEntityService.getAll()
+    fun getAllScheduleConfig(): List<JobScheduleConfigDto> = jobScheduleConfigJpaEntityService.getAll()
 
     /**
      * Webhook 트리거 이력 조회
      */
-    fun getWebhookTriggerHistory(
+    fun getAllWebhookTriggerHistory(
         page: Int = 0,
         size: Int = 20,
         jobName: String? = null,

@@ -96,7 +96,7 @@ class JobLauncherBizService(
      *
      * @return Job 이름 목록
      */
-    fun getAvailableJobs(): List<String> = jobExplorer.jobNames.toList()
+    fun getAllAvailableJob(): List<String> = jobExplorer.jobNames.toList()
 
     private fun findJob(jobName: String): Job = jobs[jobName] ?: throw JobNotFoundException(jobName)
 

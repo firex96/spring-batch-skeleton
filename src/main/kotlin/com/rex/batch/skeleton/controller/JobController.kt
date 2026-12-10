@@ -112,8 +112,8 @@ class JobController(
         ],
     )
     @GetMapping
-    fun getAvailableJobs(): ResponseEntity<List<String>> {
-        val jobs = jobMappingService.getAvailableJobs()
+    fun getAllAvailableJob(): ResponseEntity<List<String>> {
+        val jobs = jobMappingService.getAllAvailableJob()
         return ResponseEntity.ok(jobs)
     }
 }

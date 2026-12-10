@@ -54,5 +54,5 @@ class JobMappingService(
      *
      * @return Job 이름 목록
      */
-    fun getAvailableJobs(): List<String> = jobLauncherBizService.getAvailableJobs()
+    fun getAllAvailableJob(): List<String> = jobLauncherBizService.getAllAvailableJob()
 }
