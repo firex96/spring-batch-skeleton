@@ -19,7 +19,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
  * 전역 예외 처리 핸들러.
  *
  * 응답 상태는 언제나 응답에 실은 [ErrorCode] 의 status 다. 응답 `message`·`details` 에는 사용자에게 보여도 되는 문장만 싣는다 —
- * 내부 메시지(Job 파라미터 값이 들어간 Spring Batch 메시지, 예외 메시지)는 [respond] 가 로그에만 남긴다.
+ * 내부 메시지(Job 파라미터 값이 들어간 Spring Batch 메시지, 예외 메시지)는 응답에 싣지 않는다. 4xx 로그에도 응답 `message` 만 남기고(예외 메시지에는 거부된 입력값이 들어간다),
+ * 5xx 는 [respond] 가 스택을 로그에 남긴다.
  * 업무 예외는 [CodedException] 핸들러 하나가 받는다(Spring 이 더 구체적인 타입의 핸들러를 고른다). 전용 핸들러는 세 범주다 —
  * 응답에 예외 메시지를 내면 안 되는 업무 예외(`InvalidJobParameterException`), Spring Batch 예외, 상태만으로는 400 이 되지 않는
  * 요청 오류(타입 불일치·본문 형식 오류). 그 밖의 Spring 예외(`ErrorResponse` — 404·405·406·413·415·503 등)는 그 상태와
@@ -59,7 +60,7 @@ class GlobalExceptionHandler {
     fun handleMethodArgumentTypeMismatchException(ex: MethodArgumentTypeMismatchException): ResponseEntity<ErrorResponseModel> =
         respond(ErrorCode.INVALID_REQUEST, details = "parameter=${ex.name}", ex = ex)
 
-    /** 본문 형식 오류 — 예외 메시지(타입·위치)는 로그에만 남긴다. */
+    /** 본문 형식 오류 — 예외 메시지(타입·위치·입력 조각)는 응답에도 4xx 로그에도 싣지 않는다. */
     @ExceptionHandler(HttpMessageNotReadableException::class)
     fun handleHttpMessageNotReadableException(ex: HttpMessageNotReadableException): ResponseEntity<ErrorResponseModel> =
         respond(ErrorCode.INVALID_REQUEST, details = null, ex = ex)
@@ -80,7 +81,7 @@ class GlobalExceptionHandler {
     }
 
     /**
-     * 응답 상태를 [errorCode] 의 status 로 정하고 원래 예외를 로그에 남긴다 — 4xx 는 `warn`(메시지), 5xx 는 `error`(스택).
+     * 응답 상태를 [errorCode] 의 status 로 정하고 로그를 남긴다 — 4xx 는 `warn`(응답 [message] 만 — 예외 메시지는 거부된 입력값을 담을 수 있다), 5xx 는 `error`(스택).
      * 5xx 는 넘어온 [message]·[details] 와 무관하게 코드의 고정 문구만 싣는다 — 어느 핸들러가 무엇을 넘겨도 내부 상세가 나가지 않는다.
      * 이 클래스에서 HTTP 상태·응답 문구를 확정하는 유일한 곳이다.
      */
@@ -95,7 +96,7 @@ class GlobalExceptionHandler {
         if (serverError) {
             log.error("{} {}", errorCode.code, ex.javaClass.simpleName, ex)
         } else {
-            log.warn("{} {}: {}", errorCode.code, ex.javaClass.simpleName, ex.message)
+            log.warn("{} {}: {}", errorCode.code, ex.javaClass.simpleName, message)
         }
         val body =
             if (serverError) {

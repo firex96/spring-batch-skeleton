@@ -1,7 +1,15 @@
 package com.rex.batch.skeleton.handler
 
+import ch.qos.logback.classic.Level
+import ch.qos.logback.classic.Logger
+import ch.qos.logback.classic.spi.ILoggingEvent
+import ch.qos.logback.core.read.ListAppender
 import io.kotest.core.spec.style.DescribeSpec
+import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.nulls.shouldBeNull
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.string.shouldNotContain
+import org.slf4j.LoggerFactory
 import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
@@ -217,6 +225,46 @@ class GlobalExceptionHandlerTest : DescribeSpec({
                 .perform(get("/framework/gateway-timeout"))
                 .andExpect(status().isInternalServerError)
                 .andExpect(jsonPath("$.code").value("COMMON_999"))
+        }
+    }
+
+    describe("4xx 경고 로그 — 응답 문장만 남긴다") {
+
+        it("형 변환 실패의 원래 문자열이 경고 로그에 없다") {
+            // 예외 메시지에는 거부된 입력값(경로 변수 원문)이 들어간다
+            val marker = "LEAK-MARKER-" + "x".repeat(50)
+            val logger = LoggerFactory.getLogger(GlobalExceptionHandler::class.java) as Logger
+            val appender = ListAppender<ILoggingEvent>().apply { start() }
+            logger.addAppender(appender)
+            try {
+                mockMvc
+                    .perform(get("/framework/typed/$marker"))
+                    .andExpect(status().isBadRequest)
+            } finally {
+                logger.detachAppender(appender)
+            }
+
+            val warnings = appender.list.filter { it.level == Level.WARN }
+            warnings shouldHaveSize 1
+            warnings.single().formattedMessage shouldNotContain marker
+            warnings.single().throwableProxy.shouldBeNull()
+        }
+
+        it("5xx 는 지금처럼 예외(스택)를 error 로그에 남긴다") {
+            val logger = LoggerFactory.getLogger(GlobalExceptionHandler::class.java) as Logger
+            val appender = ListAppender<ILoggingEvent>().apply { start() }
+            logger.addAppender(appender)
+            try {
+                mockMvc
+                    .perform(get("/probe/unexpected"))
+                    .andExpect(status().isInternalServerError)
+            } finally {
+                logger.detachAppender(appender)
+            }
+
+            val errors = appender.list.filter { it.level == Level.ERROR }
+            errors shouldHaveSize 1
+            errors.single().throwableProxy.shouldNotBeNull()
         }
     }
 })
