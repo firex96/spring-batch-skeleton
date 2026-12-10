@@ -202,7 +202,7 @@ This is a Spring Batch skeleton project with a layered architecture designed for
 
 4. **Transaction Management**
    - `@Transactional(readOnly = true)` 클래스 레벨 기본, 변경 메서드만 `@Transactional`(메서드가 클래스를 덮는다)
-   - **모든 `@Transactional` 에 `transactionManager` 명시(primary `batchTransactionManager` 포함)** — 데이터소스가 여럿이라 묵시는 primary 로 간다
+   - **모든 `@Transactional` 에 `transactionManager` 명시(primary `batchTransactionManager`·테스트 스펙 포함)** — 데이터소스가 여럿이라 묵시는 primary 로 간다
    - 경계는 BizService·EntityService — MappingService 에는 붙이지 않는다
    - Batch Job 의 스텝 트랜잭션은 `BatchConfiguration.getTransactionManager()`(`batchTransactionManager`)가 관리하고, ItemProcessor 안에서 부르는 서비스는 자기 데이터소스의 트랜잭션 매니저를 명시한다
    - 정본 `.claude/rules/conventions.md` 「데이터베이스」 3, 검출 `TransactionManagerConventionTest`

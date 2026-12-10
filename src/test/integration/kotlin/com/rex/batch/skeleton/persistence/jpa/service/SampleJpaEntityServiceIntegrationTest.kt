@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional
 @org.springframework.boot.autoconfigure.EnableAutoConfiguration(
     exclude = [org.springframework.boot.quartz.autoconfigure.QuartzAutoConfiguration::class],
 )
-@Transactional
+@Transactional(transactionManager = "mainTransactionManager")
 class SampleJpaEntityServiceIntegrationTest(
     private val sampleJpaEntityService: SampleJpaEntityService,
 ) : BehaviorSpec({

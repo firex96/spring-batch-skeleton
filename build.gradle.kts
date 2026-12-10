@@ -199,6 +199,10 @@ tasks.test {
         "kotest.framework.config.fqn",
         "com.rex.batch.skeleton.config.KotestUnitProjectConfig",
     )
+    // TransactionManagerConventionTest T-5 가 통합 스펙 소스를 읽는다(이 레포에는 e2e 소스셋이 없다) — 입력으로 선언하지 않으면 스펙만 고쳤을 때 테스트가 up-to-date 로 건너뛰어진다
+    inputs.files(
+        fileTree("src/test/integration/kotlin"),
+    ).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("conventionScannedTestSources")
 }
 
 val integrationTest by tasks.registering(Test::class) {
