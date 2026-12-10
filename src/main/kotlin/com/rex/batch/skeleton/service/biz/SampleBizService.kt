@@ -36,7 +36,7 @@ class SampleBizService(
     /**
      * 처리 대상 샘플 ID 목록 조회 (JDBC 사용)
      */
-    fun findPendingSampleIds(): List<Long> = sampleJdbcEntityService.getPendingSampleIds()
+    fun findPendingSampleIds(): List<Long> = sampleJdbcEntityService.getAllPendingId()
 
     /**
      * 샘플 생성

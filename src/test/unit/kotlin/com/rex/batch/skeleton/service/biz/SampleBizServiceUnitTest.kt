@@ -71,7 +71,7 @@ class SampleBizServiceUnitTest :
         Given("처리 대상 ID 목록을 조회할 때") {
             val ids = listOf(1L, 2L, 3L)
 
-            every { sampleJdbcEntityService.getPendingSampleIds() } returns ids
+            every { sampleJdbcEntityService.getAllPendingId() } returns ids
 
             When("findPendingSampleIds를 호출하면") {
                 val result = bizService.findPendingSampleIds()
@@ -81,7 +81,7 @@ class SampleBizServiceUnitTest :
                 }
 
                 Then("JdbcEntityService.getPendingSampleIds가 호출된다") {
-                    verify(exactly = 1) { sampleJdbcEntityService.getPendingSampleIds() }
+                    verify(exactly = 1) { sampleJdbcEntityService.getAllPendingId() }
                 }
             }
         }

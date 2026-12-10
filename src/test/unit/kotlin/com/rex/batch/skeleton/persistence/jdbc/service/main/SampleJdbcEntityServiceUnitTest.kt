@@ -41,9 +41,9 @@ class SampleJdbcEntityServiceUnitTest : BehaviorSpec({
     Given("처리 대상 조회") {
         every { repository.findAllPendingId("PENDING") } returns listOf(3L, 4L)
 
-        When("getPendingSampleIds 를 부르면") {
+        When("getAllPendingId 를 부르면") {
             Then("PENDING 상태로 리포지토리에 묻는다") {
-                service.getPendingSampleIds() shouldBe listOf(3L, 4L)
+                service.getAllPendingId() shouldBe listOf(3L, 4L)
             }
         }
     }

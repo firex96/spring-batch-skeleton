@@ -36,7 +36,7 @@ class SampleJdbcEntityService(
     /**
      * 처리 대상 샘플 ID 목록 조회
      */
-    fun getPendingSampleIds(): List<Long> = sampleJdbcRepository.findAllPendingId(STATUS_PENDING)
+    fun getAllPendingId(): List<Long> = sampleJdbcRepository.findAllPendingId(STATUS_PENDING)
 
     /**
      * 처리 완료 상태 일괄 업데이트
