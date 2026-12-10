@@ -63,10 +63,14 @@ class JobExecutionLookupConventionTest : BehaviorSpec({
     }
 }) {
     companion object {
-        private const val MIN_MAIN = 150
+        /** 테스트 클래스의 패키지에서 base package 를 얻는다 — 패키지를 바꾼 프로젝트에서도 그 소스 루트를 스캔한다. */
+        private val BASE = JobExecutionLookupConventionTest::class.java.packageName.removeSuffix(".convention")
+
+        /** main 소스 최소 수 — batch 스켈레톤 자신일 때만 150, 샘플을 지운 파생 프로젝트에서는 1. 패키지는 형제 규약 테스트의 `REPO` 와 같은 세그먼트 목록 비교로 고른다. */
+        private val MIN_MAIN = if (BASE.split('.') == listOf("com", "rex", "batch", "skeleton")) 150 else 1
         private const val MIN_HOLDERS = 2
         private const val ALLOWED_FILE = "util/JobExplorerExtensions.kt"
-        private val MAIN_ROOT: Path = Paths.get("src/main/kotlin/com/rex/batch/skeleton")
+        private val MAIN_ROOT: Path = Paths.get("src/main/kotlin", *BASE.split('.').toTypedArray())
         private val EXPLORER_NAME = Regex("""\b(\w+)\s*:\s*JobExplorer\b""")
         private val EXPLORER_EXTENSION = Regex("""\bfun\s+JobExplorer\.""")
         private val IMPLICIT_CALL = Regex("""(?<![.\w])getJobExecution\s*\(""")

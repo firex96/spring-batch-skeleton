@@ -77,6 +77,7 @@ SPRING_PROFILES_ACTIVE=aws AWS_SECRET_ID=… ./gradlew bootRun
    - Processor, Service, Mapper 테스트
    - FixtureMonkey로 테스트 객체 생성
    - 예: `SampleItemProcessorTest`, `SampleBizServiceUnitTest`
+   - 규약 테스트(`convention/`·`MapStructConstructorMappingTest`)는 자기 패키지에서 base package 를 계산하고, 스켈레톤이 아닌 패키지에서는 기본 최소 수를 쓴다 — 패키지를 바꿔도 테스트를 고치지 않는다
 
 2. **Integration Test** (`src/test/integration/`)
    - `@SpringBootTest`, Testcontainers 사용
