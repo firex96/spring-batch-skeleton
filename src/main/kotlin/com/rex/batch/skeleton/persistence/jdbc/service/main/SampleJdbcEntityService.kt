@@ -3,22 +3,17 @@ package com.rex.batch.skeleton.persistence.jdbc.service.main
 import com.rex.batch.skeleton.dto.SampleDto
 import com.rex.batch.skeleton.mapper.SampleMapper
 import com.rex.batch.skeleton.persistence.jdbc.repository.main.SampleJdbcRepository
-import org.springframework.beans.factory.annotation.Qualifier
-import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
 /**
  * 샘플 JDBC 엔티티 서비스
  *
- * 복잡한 쿼리나 대량 데이터 처리 시 JDBC를 직접 사용합니다.
+ * SQL 은 [SampleJdbcRepository] 에 있고, 이 서비스는 리포지토리 호출·트랜잭션·DTO 변환만 한다.
  */
 @Transactional(readOnly = true, transactionManager = "mainTransactionManager")
 @Service
 class SampleJdbcEntityService(
-    @Qualifier("mainNamedParameterJdbcOperations")
-    private val jdbcOperations: NamedParameterJdbcOperations,
     private val sampleJdbcRepository: SampleJdbcRepository,
     private val mapper: SampleMapper,
 ) {
@@ -39,24 +34,9 @@ class SampleJdbcEntityService(
         }
 
     /**
-     * 처리 대상 샘플 ID 목록 조회 (복잡한 쿼리 예시)
+     * 처리 대상 샘플 ID 목록 조회
      */
-    fun getPendingSampleIds(): List<Long> {
-        val namedParameters = MapSqlParameterSource("status", "PENDING")
-
-        return jdbcOperations
-            .queryForList(
-                """
-                SELECT id
-                FROM sample
-                WHERE status = :status
-                AND processed_at IS NULL
-                ORDER BY created_at ASC
-                """.trimIndent(),
-                namedParameters,
-                Long::class.javaObjectType,
-            ).filterNotNull()
-    }
+    fun getPendingSampleIds(): List<Long> = sampleJdbcRepository.findAllPendingId(STATUS_PENDING)
 
     /**
      * 처리 완료 상태 일괄 업데이트
@@ -65,18 +45,11 @@ class SampleJdbcEntityService(
     fun updateStatusToCompleted(ids: List<Long>): Int {
         if (ids.isEmpty()) return 0
 
-        val namedParameters =
-            MapSqlParameterSource()
-                .addValue("ids", ids)
-                .addValue("status", "COMPLETED")
+        return sampleJdbcRepository.updateAllStatusByIdIn(ids, STATUS_COMPLETED)
+    }
 
-        return jdbcOperations.update(
-            """
-            UPDATE sample
-            SET status = :status, processed_at = NOW(), updated_at = NOW()
-            WHERE id IN (:ids)
-            """.trimIndent(),
-            namedParameters,
-        )
+    companion object {
+        private const val STATUS_PENDING = "PENDING"
+        private const val STATUS_COMPLETED = "COMPLETED"
     }
 }

@@ -129,7 +129,7 @@ This is a Spring Batch skeleton project with a layered architecture designed for
    - `batchDataSource` (Primary, `skeleton_batch`): Spring Batch 메타데이터 + Quartz JobStore + 커스텀 이력 테이블. Quartz 는 원본 풀 `batchWriteDataSource`(`@QuartzDataSource`)와 같은 풀에 묶인 `quartzTransactionManager`(`@QuartzTransactionManager`)를 쓴다 — 지우면 트리거 저장이 커밋되지 않는다
    - `mainDataSource` (`skeleton_main`): 업무 데이터 — 샘플 Job 의 `sample` 테이블
    - `subDataSource` (`skeleton_sub`): 업무 데이터 — `Product` 등 예제
-   - 각 `{group}DataSource` 는 `{group}WriteDataSource`·`{group}ReadDataSource` 를 LazyConnectionDataSourceProxy 로 묶어 Read/Write 를 라우팅한다. 비 primary(main·sub) JDBC 는 `jdbcOperationsRef`·`dataAccessStrategyRef` 와 한정자를 명시한다
+   - 각 `{group}DataSource` 는 `{group}WriteDataSource`·`{group}ReadDataSource` 를 LazyConnectionDataSourceProxy 로 묶어 Read/Write 를 라우팅한다. JDBC 는 primary 를 포함해 한정자를 명시하고, Spring Data JDBC 리포지토리는 `jdbcOperationsRef`·`dataAccessStrategyRef` 를 명시한다(main·sub 는 primary 가 아니다)
 
 2. **Spring Batch 6.0 Package Changes**
    ```kotlin
@@ -153,7 +153,7 @@ This is a Spring Batch skeleton project with a layered architecture designed for
    import org.springframework.batch.core.configuration.support.JdbcDefaultBatchConfiguration
    ```
 
-3. **Dual Persistence Strategy**: JPA for standard CRUD, JDBC Template for complex queries and bulk operations.
+3. **Dual Persistence Strategy**: JPA for standard CRUD, JDBC `~JdbcRepository` for complex queries and bulk operations (shape: `.claude/rules/conventions.md` 「데이터베이스」 4).
 
 4. **MapStruct for Object Mapping**: Entity ↔ DTO 변환에 MapStruct 사용.
 
