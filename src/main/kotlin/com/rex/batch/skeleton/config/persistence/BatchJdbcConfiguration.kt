@@ -1,7 +1,6 @@
 package com.rex.batch.skeleton.config.persistence
 
-import com.rex.batch.skeleton.converter.ProductStatusReadingConverter
-import com.rex.batch.skeleton.converter.SampleStatusReadingConverter
+import com.rex.batch.skeleton.converter.StringEnumReadingConverterFactory
 import com.rex.batch.skeleton.converter.StringEnumWritingConverter
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.context.annotation.Bean
@@ -43,8 +42,7 @@ class BatchJdbcConfiguration {
     @Bean
     fun jdbcCustomConversions(): JdbcCustomConversions = JdbcCustomConversions(
         listOf(
-            ProductStatusReadingConverter(),
-            SampleStatusReadingConverter(),
+            StringEnumReadingConverterFactory(),
             StringEnumWritingConverter(),
         ),
     )

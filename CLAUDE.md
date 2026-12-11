@@ -223,6 +223,7 @@ This is a Spring Batch skeleton project with a layered architecture designed for
 6. **String Enum Pattern**
    - Enums implement `StringEnum` interface with `val value: String`
    - Use `AbstractStringEnumConverter` for JPA persistence
+   - For JDBC, register `StringEnumReadingConverterFactory` (read) and `StringEnumWritingConverter` (write) once in `jdbcCustomConversions()` — no per-enum converters
    - Use `StringEnumUtil.fromValue()` for conversion
 
 7. **External API Client Pattern**
