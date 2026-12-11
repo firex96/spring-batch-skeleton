@@ -1,5 +1,6 @@
 package com.rex.batch.skeleton.dto
 
+import com.rex.batch.skeleton.enums.SampleStatus
 import java.time.LocalDateTime
 
 /**
@@ -10,7 +11,7 @@ import java.time.LocalDateTime
 data class SampleDto(
     val id: Long = 0L,
     val name: String,
-    val status: String = "PENDING",
+    val status: SampleStatus = SampleStatus.PENDING,
     val processedAt: LocalDateTime? = null,
     val description: String? = null,
     val createdBy: Long = 0L,

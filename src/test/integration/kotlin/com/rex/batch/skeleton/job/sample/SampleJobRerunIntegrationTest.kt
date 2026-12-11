@@ -4,6 +4,7 @@ import com.rex.batch.skeleton.config.IntegrationTestConfiguration
 import com.rex.batch.skeleton.config.TestcontainersConfiguration
 import com.rex.batch.skeleton.constant.Constant
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.service.biz.SampleBizService
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
@@ -78,7 +79,7 @@ class SampleJobRerunIntegrationTest(
                     first.status shouldBe BatchStatus.COMPLETED
                     firstStep.writeCount shouldBe firstStep.readCount
                     val afterFirst = snapshot(seededIds)
-                    afterFirst.all { it.second == "COMPLETED" && it.third != null } shouldBe true
+                    afterFirst.all { it.second == SampleStatus.COMPLETED && it.third != null } shouldBe true
 
                     // R-2 2회차 — 새 JobInstance, 재실행 자체는 막지 않는다
                     val second = jobLauncherTestUtils.launchJob(params(2))

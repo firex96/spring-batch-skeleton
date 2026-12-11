@@ -2,6 +2,7 @@ package com.rex.batch.skeleton.job.sample
 
 import com.rex.batch.skeleton.context.FixtureMonkeyFactory
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
@@ -16,7 +17,7 @@ class SampleItemProcessorTest :
                     .builder<SampleDto>()
                     .set("id", 1L)
                     .set("name", "테스트")
-                    .set("status", "PENDING")
+                    .set("status", SampleStatus.PENDING)
                     .sample()
 
             When("processor가 처리하면") {
@@ -24,7 +25,7 @@ class SampleItemProcessorTest :
 
                 Then("상태가 COMPLETED로 변경된 DTO가 반환된다") {
                     result shouldNotBe null
-                    result!!.status shouldBe "COMPLETED"
+                    result!!.status shouldBe SampleStatus.COMPLETED
                     result.processedAt shouldNotBe null
                 }
             }
@@ -36,7 +37,7 @@ class SampleItemProcessorTest :
                     .builder<SampleDto>()
                     .set("id", 2L)
                     .set("name", "")
-                    .set("status", "PENDING")
+                    .set("status", SampleStatus.PENDING)
                     .sample()
 
             When("processor가 처리하면") {
@@ -54,7 +55,7 @@ class SampleItemProcessorTest :
                     .builder<SampleDto>()
                     .set("id", 3L)
                     .set("name", "   ")
-                    .set("status", "PENDING")
+                    .set("status", SampleStatus.PENDING)
                     .sample()
 
             When("processor가 처리하면") {

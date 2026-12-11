@@ -2,6 +2,7 @@ package com.rex.batch.skeleton.service.biz
 
 import com.rex.batch.skeleton.context.FixtureMonkeyFactory
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.persistence.jdbc.service.main.SampleJdbcEntityService
 import com.rex.batch.skeleton.persistence.jpa.service.main.SampleJpaEntityService
 import io.kotest.core.spec.style.BehaviorSpec
@@ -22,7 +23,7 @@ class SampleBizServiceUnitTest :
                     .builder<SampleDto>()
                     .set("id", 1L)
                     .set("name", "테스트")
-                    .set("status", "ACTIVE")
+                    .set("status", SampleStatus.PENDING)
                     .sample()
 
             every { sampleJpaEntityService.get(1L) } returns dto
@@ -47,20 +48,20 @@ class SampleBizServiceUnitTest :
                         .builder<SampleDto>()
                         .set("id", 1L)
                         .set("name", "테스트1")
-                        .set("status", "ACTIVE")
+                        .set("status", SampleStatus.PENDING)
                         .sample(),
                     FixtureMonkeyFactory
                         .builder<SampleDto>()
                         .set("id", 2L)
                         .set("name", "테스트2")
-                        .set("status", "ACTIVE")
+                        .set("status", SampleStatus.PENDING)
                         .sample(),
                 )
 
-            every { sampleJpaEntityService.getAllByStatus("ACTIVE") } returns dtoList
+            every { sampleJpaEntityService.getAllByStatus(SampleStatus.PENDING) } returns dtoList
 
             When("findAllByStatus를 호출하면") {
-                val result = bizService.findAllByStatus("ACTIVE")
+                val result = bizService.findAllByStatus(SampleStatus.PENDING)
 
                 Then("DTO 목록이 반환된다") {
                     result.size shouldBe 2
@@ -92,7 +93,7 @@ class SampleBizServiceUnitTest :
                     .builder<SampleDto>()
                     .set("id", 0L)
                     .set("name", "새 항목")
-                    .set("status", "ACTIVE")
+                    .set("status", SampleStatus.PENDING)
                     .sample()
 
             val savedDto = inputDto.copy(id = 1L)

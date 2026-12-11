@@ -1,6 +1,7 @@
 package com.rex.batch.skeleton.service.biz
 
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.persistence.jdbc.service.main.SampleJdbcEntityService
 import com.rex.batch.skeleton.persistence.jpa.service.main.SampleJpaEntityService
 import org.springframework.stereotype.Service
@@ -26,7 +27,7 @@ class SampleBizService(
     /**
      * 상태별 샘플 목록 조회
      */
-    fun findAllByStatus(status: String): List<SampleDto> = sampleJpaEntityService.getAllByStatus(status)
+    fun findAllByStatus(status: SampleStatus): List<SampleDto> = sampleJpaEntityService.getAllByStatus(status)
 
     /**
      * 처리되지 않은 샘플 목록 조회

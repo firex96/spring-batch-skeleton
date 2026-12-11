@@ -1,5 +1,6 @@
 package com.rex.batch.skeleton.persistence.jdbc.entity.main
 
+import com.rex.batch.skeleton.enums.SampleStatus
 import org.springframework.data.annotation.Id
 import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
@@ -17,7 +18,7 @@ data class SampleJdbcEntity(
     @Column("name")
     val name: String,
     @Column("status")
-    val status: String,
+    val status: SampleStatus,
     @Column("processed_at")
     val processedAt: LocalDateTime? = null,
     @Column("description")

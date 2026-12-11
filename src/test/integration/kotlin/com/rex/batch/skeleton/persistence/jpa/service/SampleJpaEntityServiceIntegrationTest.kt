@@ -3,6 +3,7 @@ package com.rex.batch.skeleton.persistence.jpa.service
 import com.rex.batch.skeleton.config.IntegrationTestConfiguration
 import com.rex.batch.skeleton.config.TestcontainersConfiguration
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.persistence.jpa.service.main.SampleJpaEntityService
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.collections.shouldNotBeEmpty
@@ -32,7 +33,7 @@ class SampleJpaEntityServiceIntegrationTest(
                 id = 0,
                 name = "테스트 엔티티",
                 description = "테스트 설명",
-                status = "ACTIVE",
+                status = SampleStatus.PENDING,
             )
 
         When("create를 호출하면") {
@@ -44,7 +45,7 @@ class SampleJpaEntityServiceIntegrationTest(
 
             Then("엔티티가 저장된다") {
                 saved.name shouldBe "테스트 엔티티"
-                saved.status shouldBe "ACTIVE"
+                saved.status shouldBe SampleStatus.PENDING
             }
 
             Then("Auditing 필드가 설정된다") {
@@ -59,7 +60,7 @@ class SampleJpaEntityServiceIntegrationTest(
                 id = 0,
                 name = "조회 테스트",
                 description = "조회용 엔티티",
-                status = "ACTIVE",
+                status = SampleStatus.PENDING,
             )
         val saved = sampleJpaEntityService.create(dto)
 
@@ -73,11 +74,11 @@ class SampleJpaEntityServiceIntegrationTest(
         }
 
         When("상태로 조회하면") {
-            val list = sampleJpaEntityService.getAllByStatus("ACTIVE")
+            val list = sampleJpaEntityService.getAllByStatus(SampleStatus.PENDING)
 
             Then("해당 상태의 DTO들이 반환된다") {
                 list.shouldNotBeEmpty()
-                list.all { it.status == "ACTIVE" } shouldBe true
+                list.all { it.status == SampleStatus.PENDING } shouldBe true
             }
         }
     }
@@ -85,34 +86,34 @@ class SampleJpaEntityServiceIntegrationTest(
     Given("여러 엔티티가 저장되어 있을 때") {
         val dtos =
             listOf(
-                SampleDto(id = 0, name = "엔티티1", status = "ACTIVE"),
-                SampleDto(id = 0, name = "엔티티2", status = "ACTIVE"),
-                SampleDto(id = 0, name = "엔티티3", status = "INACTIVE"),
+                SampleDto(id = 0, name = "엔티티1", status = SampleStatus.PENDING),
+                SampleDto(id = 0, name = "엔티티2", status = SampleStatus.PENDING),
+                SampleDto(id = 0, name = "엔티티3", status = SampleStatus.COMPLETED),
             )
         sampleJpaEntityService.saveAll(dtos)
 
-        When("ACTIVE 상태로 조회하면") {
-            val active = sampleJpaEntityService.getAllByStatus("ACTIVE")
+        When("PENDING 상태로 조회하면") {
+            val pending = sampleJpaEntityService.getAllByStatus(SampleStatus.PENDING)
 
-            Then("ACTIVE 엔티티만 반환된다") {
-                // 상태별 조회 기능 검증 - 모든 결과가 ACTIVE 상태여야 함
-                active.shouldNotBeEmpty()
-                active.all { it.status == "ACTIVE" } shouldBe true
+            Then("PENDING 엔티티만 반환된다") {
+                // 상태별 조회 기능 검증 - 모든 결과가 PENDING 상태여야 함
+                pending.shouldNotBeEmpty()
+                pending.all { it.status == SampleStatus.PENDING } shouldBe true
                 // 이 블록에서 생성한 엔티티가 포함되어 있는지 확인
-                val blockEntities = active.filter { it.name.startsWith("엔티티") }
+                val blockEntities = pending.filter { it.name.startsWith("엔티티") }
                 blockEntities.size shouldBeGreaterThanOrEqualTo 2
             }
         }
 
-        When("INACTIVE 상태로 조회하면") {
-            val inactive = sampleJpaEntityService.getAllByStatus("INACTIVE")
+        When("COMPLETED 상태로 조회하면") {
+            val completed = sampleJpaEntityService.getAllByStatus(SampleStatus.COMPLETED)
 
-            Then("INACTIVE 엔티티만 반환된다") {
-                // 상태별 조회 기능 검증 - 모든 결과가 INACTIVE 상태여야 함
-                inactive.shouldNotBeEmpty()
-                inactive.all { it.status == "INACTIVE" } shouldBe true
+            Then("COMPLETED 엔티티만 반환된다") {
+                // 상태별 조회 기능 검증 - 모든 결과가 COMPLETED 상태여야 함
+                completed.shouldNotBeEmpty()
+                completed.all { it.status == SampleStatus.COMPLETED } shouldBe true
                 // 이 블록에서 생성한 엔티티가 포함되어 있는지 확인
-                val blockEntities = inactive.filter { it.name.startsWith("엔티티") }
+                val blockEntities = completed.filter { it.name.startsWith("엔티티") }
                 blockEntities.size shouldBeGreaterThanOrEqualTo 1
             }
         }

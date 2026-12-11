@@ -2,6 +2,7 @@ package com.rex.batch.skeleton.persistence.jdbc.main
 
 import com.rex.batch.skeleton.config.IntegrationTestConfiguration
 import com.rex.batch.skeleton.config.TestcontainersConfiguration
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.persistence.jdbc.repository.main.SampleJdbcRepository
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -48,7 +49,7 @@ class SampleJdbcRepositoryIntegrationTest(
         val completed = insertSample("jdbc-repository-completed", "COMPLETED", processed = false, createdAt = "2001-01-01 00:00:00")
 
         When("findAllPendingId 로 조회하면") {
-            val ids = repository.findAllPendingId("PENDING")
+            val ids = repository.findAllPendingId(SampleStatus.PENDING)
 
             Then("처리 전 PENDING 만 생성 순으로 돌려준다") {
                 // 넣은 네 건 가운데 순서까지 정확히 이 둘 — 처리된 PENDING·COMPLETED 는 빠진다
@@ -57,7 +58,7 @@ class SampleJdbcRepositoryIntegrationTest(
         }
 
         When("updateAllStatusByIdIn 으로 두 건을 COMPLETED 로 바꾸면") {
-            val updated = repository.updateAllStatusByIdIn(listOf(earlier, later), "COMPLETED")
+            val updated = repository.updateAllStatusByIdIn(listOf(earlier, later), SampleStatus.COMPLETED)
 
             Then("바뀐 행 수가 2 이고 상태·처리 시각이 남는다") {
                 updated shouldBe 2
@@ -71,10 +72,10 @@ class SampleJdbcRepositoryIntegrationTest(
     }
 
     Given("조건에 맞는 행이 없는 상태") {
-        When("없는 상태로 조회하고 없는 ID 를 갱신하면") {
+        When("행이 없는 상태로 조회하고 없는 ID 를 갱신하면") {
             Then("빈 목록과 0") {
-                repository.findAllPendingId("NO_SUCH_STATUS").shouldBeEmpty()
-                repository.updateAllStatusByIdIn(listOf(-1L), "COMPLETED") shouldBe 0
+                repository.findAllPendingId(SampleStatus.FAILED).shouldBeEmpty()
+                repository.updateAllStatusByIdIn(listOf(-1L), SampleStatus.COMPLETED) shouldBe 0
             }
         }
     }

@@ -3,6 +3,7 @@ package com.rex.batch.skeleton.persistence
 import com.rex.batch.skeleton.config.IntegrationTestConfiguration
 import com.rex.batch.skeleton.config.TestcontainersConfiguration
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.persistence.jdbc.service.main.SampleJdbcEntityService
 import com.rex.batch.skeleton.service.biz.SampleBizService
 import io.kotest.core.spec.style.StringSpec
@@ -35,7 +36,7 @@ class SampleDatabaseRoutingIntegrationTest(
         try {
             jdbc.get(row.id)?.name shouldBe "routing-crud"
             jdbc.updateStatusToCompleted(listOf(row.id)) shouldBe 1
-            business.find(row.id)?.status shouldBe "COMPLETED"
+            business.find(row.id)?.status shouldBe SampleStatus.COMPLETED
         } finally {
             business.remove(row.id)
         }
@@ -45,10 +46,10 @@ class SampleDatabaseRoutingIntegrationTest(
         val row = business.add(SampleDto(name = "routing-rollback"))
         try {
             TransactionTemplate(transactions).executeWithoutResult { status ->
-                writer.write(Chunk(listOf(row.copy(status = "COMPLETED"))))
+                writer.write(Chunk(listOf(row.copy(status = SampleStatus.COMPLETED))))
                 status.setRollbackOnly()
             }
-            business.find(row.id)?.status shouldBe "PENDING"
+            business.find(row.id)?.status shouldBe SampleStatus.PENDING
         } finally {
             business.remove(row.id)
         }

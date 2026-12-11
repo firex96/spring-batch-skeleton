@@ -1,6 +1,7 @@
 package com.rex.batch.skeleton.persistence.jdbc.service.main
 
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.mapper.SampleMapper
 import com.rex.batch.skeleton.persistence.jdbc.repository.main.SampleJdbcRepository
 import org.springframework.stereotype.Service
@@ -28,7 +29,7 @@ class SampleJdbcEntityService(
     /**
      * 상태별 샘플 조회
      */
-    fun getAllByStatus(status: String): List<SampleDto> =
+    fun getAllByStatus(status: SampleStatus): List<SampleDto> =
         sampleJdbcRepository.findAllByStatus(status).let {
             mapper.jdbcEntitiesToDtoList(it)
         }
@@ -36,7 +37,7 @@ class SampleJdbcEntityService(
     /**
      * 처리 대상 샘플 ID 목록 조회
      */
-    fun getAllPendingId(): List<Long> = sampleJdbcRepository.findAllPendingId(STATUS_PENDING)
+    fun getAllPendingId(): List<Long> = sampleJdbcRepository.findAllPendingId(SampleStatus.PENDING)
 
     /**
      * 처리 완료 상태 일괄 업데이트
@@ -45,11 +46,6 @@ class SampleJdbcEntityService(
     fun updateStatusToCompleted(ids: List<Long>): Int {
         if (ids.isEmpty()) return 0
 
-        return sampleJdbcRepository.updateAllStatusByIdIn(ids, STATUS_COMPLETED)
-    }
-
-    companion object {
-        private const val STATUS_PENDING = "PENDING"
-        private const val STATUS_COMPLETED = "COMPLETED"
+        return sampleJdbcRepository.updateAllStatusByIdIn(ids, SampleStatus.COMPLETED)
     }
 }

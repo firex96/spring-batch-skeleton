@@ -2,6 +2,7 @@ package com.rex.batch.skeleton.job.sample
 
 import com.rex.batch.skeleton.constant.Constant
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.util.logger
 import org.springframework.batch.infrastructure.item.database.JdbcPagingItemReader
 import org.springframework.batch.infrastructure.item.database.Order
@@ -9,6 +10,8 @@ import org.springframework.batch.infrastructure.item.database.builder.JdbcPaging
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.core.convert.support.DefaultConversionService
+import org.springframework.data.jdbc.core.convert.JdbcCustomConversions
 import org.springframework.jdbc.core.DataClassRowMapper
 import javax.sql.DataSource
 
@@ -25,6 +28,7 @@ class SampleItemReaderConfiguration {
     @Bean
     fun sampleItemReader(
         @Qualifier("mainReadDataSource") dataSource: DataSource,
+        jdbcCustomConversions: JdbcCustomConversions,
     ): JdbcPagingItemReader<SampleDto> {
         log.info("SampleItemReader 초기화")
 
@@ -35,9 +39,14 @@ class SampleItemReaderConfiguration {
             .fromClause("FROM sample")
             .whereClause("WHERE status = :status AND processed_at IS NULL")
             .sortKeys(mapOf("id" to Order.ASCENDING))
-            .parameterValues(mapOf("status" to "PENDING"))
+            .parameterValues(mapOf("status" to SampleStatus.PENDING.value))
             .pageSize(Constant.Batch.DEFAULT_CHUNK_SIZE)
-            .rowMapper(DataClassRowMapper(SampleDto::class.java))
+            .rowMapper(
+                DataClassRowMapper(SampleDto::class.java).apply {
+                    // StringEnum 컬럼은 Spring Data JDBC 와 같은 읽기 변환기(BatchJdbcConfiguration)로 읽는다
+                    conversionService = DefaultConversionService().also(jdbcCustomConversions::registerConvertersIn)
+                },
+            )
             .build()
     }
 }

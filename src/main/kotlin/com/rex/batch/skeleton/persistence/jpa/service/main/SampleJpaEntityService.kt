@@ -1,6 +1,7 @@
 package com.rex.batch.skeleton.persistence.jpa.service.main
 
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.mapper.SampleMapper
 import com.rex.batch.skeleton.persistence.jpa.repository.main.SampleJpaRepository
 import org.springframework.data.repository.findByIdOrNull
@@ -29,7 +30,7 @@ class SampleJpaEntityService(
     /**
      * 상태별 샘플 목록 조회
      */
-    fun getAllByStatus(status: String): List<SampleDto> =
+    fun getAllByStatus(status: SampleStatus): List<SampleDto> =
         sampleJpaRepository.findAllByStatus(status).let {
             mapper.jpaEntitiesToDtoList(it)
         }

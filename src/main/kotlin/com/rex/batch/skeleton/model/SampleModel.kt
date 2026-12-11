@@ -1,6 +1,7 @@
 package com.rex.batch.skeleton.model
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.rex.batch.skeleton.enums.SampleStatus
 import java.time.LocalDateTime
 
 /**
@@ -14,7 +15,7 @@ data class SampleModel(
     @field:JsonProperty("name")
     val name: String,
     @field:JsonProperty("status")
-    val status: String,
+    val status: SampleStatus,
     @field:JsonProperty("processedAt")
     val processedAt: LocalDateTime? = null,
     @field:JsonProperty("description")

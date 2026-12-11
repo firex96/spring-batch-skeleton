@@ -84,6 +84,7 @@ base package 를 바꿀 때는 문자열 안의 FQN 도 함께 고친다 — `ME
 | `dto/SampleDto.kt` · `model/SampleModel.kt` · `mapper/SampleMapper.kt` · `service/biz/SampleBizService.kt` | 〃 |
 | `persistence/{jpa,jdbc}/**/Sample*` | 〃 |
 | `persistence/{jpa,jdbc}/**/sub/*`, `Product*` (sub 스키마 예제) | 〃 |
+| `enums/SampleStatus.kt` · `converter/SampleStatus*.kt` · `config/persistence/BatchJdbcConfiguration.kt` 의 `SampleStatusReadingConverter()` 등록 | `converter/SampleStatusConverterTest.kt` |
 | `persistence/jpa/entity/main/SampleJpaEntity.kt` | **`AuditingIntegrationTest` · `AuditorChainIntegrationTest` · `AuditorHeaderDistrustIntegrationTest` · `support/AuditProbeConfiguration.kt`** |
 
 **샘플만 지우면 빌드가 깨진다.** `SampleJpaEntity` 는 감사 계약을 검증하는 통합 테스트 셋이 저장 대상으로 쓴다. 지울 거라면 그 테스트들의 저장 대상을 **프로젝트의 실제 감사 엔티티로 바꿔라** — 통째로 지우면 감사 계약을 아무도 검증하지 않게 된다. 예제를 지우고 나면 `db/manual/create-*.sql` 의 테이블도 정리한다.

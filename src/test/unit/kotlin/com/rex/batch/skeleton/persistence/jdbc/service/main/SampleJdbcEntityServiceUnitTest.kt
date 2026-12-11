@@ -1,5 +1,6 @@
 package com.rex.batch.skeleton.persistence.jdbc.service.main
 
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.mapper.SampleMapper
 import com.rex.batch.skeleton.persistence.jdbc.repository.main.SampleJdbcRepository
 import io.kotest.core.spec.style.BehaviorSpec
@@ -27,7 +28,7 @@ class SampleJdbcEntityServiceUnitTest : BehaviorSpec({
     }
 
     Given("ID 두 개") {
-        every { repository.updateAllStatusByIdIn(listOf(1L, 2L), "COMPLETED") } returns 2
+        every { repository.updateAllStatusByIdIn(listOf(1L, 2L), SampleStatus.COMPLETED) } returns 2
 
         When("updateStatusToCompleted 를 부르면") {
             val updated = service.updateStatusToCompleted(listOf(1L, 2L))
@@ -39,7 +40,7 @@ class SampleJdbcEntityServiceUnitTest : BehaviorSpec({
     }
 
     Given("처리 대상 조회") {
-        every { repository.findAllPendingId("PENDING") } returns listOf(3L, 4L)
+        every { repository.findAllPendingId(SampleStatus.PENDING) } returns listOf(3L, 4L)
 
         When("getAllPendingId 를 부르면") {
             Then("PENDING 상태로 리포지토리에 묻는다") {

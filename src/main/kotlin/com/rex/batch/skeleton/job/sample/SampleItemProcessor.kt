@@ -1,6 +1,7 @@
 package com.rex.batch.skeleton.job.sample
 
 import com.rex.batch.skeleton.dto.SampleDto
+import com.rex.batch.skeleton.enums.SampleStatus
 import com.rex.batch.skeleton.util.logger
 import org.springframework.batch.infrastructure.item.ItemProcessor
 import org.springframework.stereotype.Component
@@ -27,7 +28,7 @@ class SampleItemProcessor : ItemProcessor<SampleDto, SampleDto> {
 
         // 데이터 변환/가공
         return item.copy(
-            status = "COMPLETED",
+            status = SampleStatus.COMPLETED,
             processedAt = LocalDateTime.now(),
         )
     }
