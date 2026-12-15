@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build and Development Commands
 
-Gradle 버전과 배포 ZIP의 SHA-256은 `gradle/wrapper/gradle-wrapper.properties`에서 관리한다. 현재 버전은 Kotlin 2.3.21의 [공식 완전 지원 범위](https://kotlinlang.org/docs/gradle-configure-project.html)를 넘으므로 변경 시 빌드와 통합 테스트를 다시 확인한다.
+Gradle 버전과 배포 ZIP의 SHA-256은 `gradle/wrapper/gradle-wrapper.properties`에서 관리한다. Gradle 9.9.4는 Kotlin 2.5.0의 [공식 완전 지원 범위](https://kotlinlang.org/docs/gradle-configure-project.html)(Gradle 9.8.1까지)를 넘으므로 변경 시 빌드와 통합 테스트를 다시 확인한다.
 
 CI(`.github/workflows/ci.yml`)에서 외부 액션은 공식 릴리스의 전체 커밋 SHA로 고정하고 버전을 주석에 적는다.
 
@@ -287,7 +287,6 @@ This is a Spring Batch skeleton project with a layered architecture designed for
 - `datasource-proxy-spring-boot-starter` 2.0.0 활성화 — `local` 에서 쿼리 로그가 찍힌다 (1.12.1 이 Boot 4.0 미지원이었고 2.0.0 에서 해소됐다)
 - `JobLauncherTestUtils`는 Spring Batch 6.0에서 deprecated
 - Jackson 3 사용: `tools.jackson.module:jackson-module-kotlin`
-- Kotlin 2.3.0의 `@Qualifier` 어노테이션 타겟 경고는 무시해도 됨
 
 ---
 

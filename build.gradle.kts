@@ -1,7 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
-    val kotlinVersion = "2.3.21"
+    val kotlinVersion = "2.5.0"
 
     kotlin("jvm") version kotlinVersion
     kotlin("plugin.spring") version kotlinVersion
@@ -11,7 +11,7 @@ plugins {
 
     idea
 
-    id("org.springframework.boot") version "4.1.1"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.jlleitschuh.gradle.ktlint") version "13.0.0"
 }
@@ -20,7 +20,7 @@ group = "com.rex"
 version = "1.0.0-SNAPSHOT"
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 configurations {
@@ -35,6 +35,15 @@ repositories {
 
 ktlint {
     version.set("1.7.1")
+}
+
+// ktlint의 파서는 자체 Kotlin 컴파일러 API를 사용하므로 앱의 BOM 버전으로 덮어쓰지 않는다.
+configurations.named("ktlint") {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-compiler-embeddable") {
+            requested.version?.let { useVersion(it) }
+        }
+    }
 }
 
 // Version constants
@@ -70,7 +79,7 @@ dependencies {
     // OpenAPI Documentation
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.14")
 
-    // Spring Batch 6.0 with JDBC Job Repository
+    // Spring Batch 6.1 with JDBC Job Repository
     implementation("org.springframework.boot:spring-boot-starter-batch")
     implementation("org.springframework.batch:spring-batch-core")
     implementation("org.springframework.batch:spring-batch-infrastructure")
